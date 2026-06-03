@@ -1,0 +1,24 @@
+<div class="login-container">
+  <div class="login-box">
+    <div class="icon">👤</div>
+    <h2>Login</h2>
+
+    <!-- FORM -->
+    <form (ngSubmit)="onSubmit()">
+      <input type="text" placeholder="Username" [(ngModel)]="username" name="username" required />
+      <input type="password" placeholder="Password" [(ngModel)]="password" name="password" required />
+
+      <button type="submit" class="btn-login">Log In</button>
+    </form>
+
+    <!-- ERROR MESSAGE -->
+    <div *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</div>
+
+    <!-- SIGNUP LINK -->
+    <div class="signup-link">
+      <p>Don't have an account? 
+        <a (click)="goToSignup()" class="link">Create Account</a>
+      </p>
+    </div>
+  </div>
+</div>

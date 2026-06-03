@@ -1,0 +1,63 @@
+<div class="hostel-details" *ngIf="hostel">
+  <!-- Hostel Title -->
+  <h1>{{ hostel.name }}</h1>
+
+  <!-- Grid Info Section -->
+  <div class="hostel-info">
+    <div><p><strong>State:</strong> {{ hostel.state }}</p></div>
+    <div><p><strong>City:</strong> {{ hostel.city }}</p></div>
+    <div><p><strong>Area:</strong> {{ hostel.area }}</p></div>
+    <div class="price"><p><strong>Price:</strong> ₹{{ hostel.price }}</p></div>
+    <div class="rating" *ngIf="hostel.rating"><p><strong>Rating:</strong> ⭐ {{ hostel.rating }}</p></div>
+  </div>
+
+  <!-- Amenities -->
+  <div class="amenities" *ngIf="hostel.amenities?.length">
+    <h2>Amenities</h2>
+    <ul>
+      <li *ngFor="let amenity of hostel.amenities">{{ amenity }}</li>
+    </ul>
+  </div>
+
+  <!-- Facilities -->
+  <div class="facilities" *ngIf="hostel.facilities?.length">
+    <h2>Facilities</h2>
+    <ul>
+      <li *ngFor="let facility of hostel.facilities">{{ facility }}</li>
+    </ul>
+  </div>
+
+  <!-- Lifestyle -->
+  <div class="lifestyle" *ngIf="hostel.lifestyle?.length">
+    <h2>Lifestyle</h2>
+    <ul>
+      <li *ngFor="let item of hostel.lifestyle">{{ item }}</li>
+    </ul>
+  </div>
+
+  <!-- Capacity -->
+  <div class="capacity" *ngIf="hostel.capacity">
+    <h2>Capacity</h2>
+    <p>{{ hostel.capacity }}</p>
+  </div>
+
+  <!-- Description -->
+  <div class="description" *ngIf="hostel.description">
+    <h2>Description</h2>
+    <p>{{ hostel.description }}</p>
+  </div>
+
+  <!-- Image Carousel -->
+  <div class="image-carousel" *ngIf="hostel.images?.length">
+    <img [src]="hostel.images[currentImageIndex]" alt="Hostel Image" />
+    <div class="arrow-controls">
+      <button class="arrow-btn" (click)="prevImage()">&#10094; Prev</button>
+      <button class="arrow-btn" (click)="nextImage()">Next &#10095;</button>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Button -->
+<div class="booking-btn">
+  <button (click)="bookHostel(hostel)">Book Now</button>
+</div>

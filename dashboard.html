@@ -1,0 +1,96 @@
+<div class="dashboard-header">
+  <h1>Welcome, {{ tenantName }}</h1>
+</div>
+
+<div class="dashboard-cards">
+  
+
+  <div class="card income">
+    <h3>Total Income</h3>
+    <p>₹ {{ totalIncome }}</p>
+  </div>
+  <div class="card expense">
+    <h3>Total Expenses</h3>
+    <p>₹ {{ totalExpenses }}</p>
+  </div>
+  <div class="card net-balance">
+    <h3>Net Balance</h3>
+    <p>₹ {{ netBalance }}</p>
+  </div>
+</div>
+<div class="quick-actions">
+  <button (click)="openAddExpenseForm()">Add Expense</button>
+  <button (click)="viewReports()">View Reports</button>
+
+   <button (click)="goToIncomeExpense()">Income & Expense Table</button>
+</div>
+<h2>Income</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Source</th>
+      <th>Owner Name</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let income of incomeList">
+      <td>{{ income.date }}</td>
+      <td>{{ income.source }}</td>
+      <td>{{ income.ownername }}</td>
+      <td>₹ {{ income.amount }}</td>
+    </tr>
+  </tbody>
+</table>
+
+
+<h2>Expenses</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Category</th>
+      <th>Description</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let expense of expenseList">
+      <td>{{ expense.date }}</td>
+      <td>{{ expense.category }}</td>
+      <td>{{ expense.description }}</td>
+      <td>₹ {{ expense.amount }}</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+<h2>Reports</h2>
+<button (click)="exportPDF()">Export PDF</button>
+<button (click)="exportExcel()">Export Excel</button>
+<table>
+ <!-- Reports Section -->
+<h2 id="reports">Reports</h2>
+<button class="report-btn" (click)="exportPDF()">Export PDF</button>
+<button class="report-btn" (click)="exportExcel()">Export Excel</button>
+<table class="reports-table">
+  <!-- Monthly/Yearly summary table -->
+</table>
+
+<!-- Settings Section -->
+<h2 id="settings">Settings</h2>
+
+<div class="settings-card">
+  <h3>Manage Categories</h3>
+  <input type="text" [(ngModel)]="newCategory" name="newCategory" placeholder="New Category" />
+  <button (click)="addCategory()">Add Category</button>
+</div>
+
+<div class="settings-card">
+  <h3>Set Budget</h3>
+  <input type="number" [(ngModel)]="budgetAmount" name="budgetAmount" placeholder="Budget Amount" />
+  <button (click)="saveBudget()">Save Budget</button>
+</div>
+

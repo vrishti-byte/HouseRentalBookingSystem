@@ -1,0 +1,150 @@
+.notifications-container {
+  padding: 20px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.notification {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 10px 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.notification .icon {
+  font-size: 24px;
+  margin-right: 15px;
+}
+
+.notification.success { border-left: 5px solid #4CAF50; }
+.notification.warning { border-left: 5px solid #FF9800; }
+.notification.error   { border-left: 5px solid #F44336; }
+.notification.info    { border-left: 5px solid #2196F3; }
+
+.message p {
+  margin: 0;
+  font-size: 15px;
+  color: #333;
+}
+
+.message small {
+  display: block;
+  color: #777;
+  font-size: 12px;
+}
+
+.clear-btn {
+  background: #f44336;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  margin-top: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: #d32f2f;
+}
+
+.empty {
+  text-align: center;
+  color: #555;
+  font-style: italic;
+}
+.notifications-container {
+  padding: 20px;
+}
+
+.notifications-container h2 {
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.notifications-container ul {
+  list-style: none;
+  padding: 0;
+}
+
+.notifications-container li {
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.notifications-container li .info {
+  color: #2980b9;
+}
+
+.notifications-container li .warning {
+  color: #d35400;
+}
+
+.notifications-container li .success {
+  color: #27ae60;
+}
+
+.notification-actions {
+  margin-top: 20px;
+}
+
+.notification-actions button {
+  margin-right: 10px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.notification-actions button:hover {
+  opacity: 0.9;
+}
+
+.notification-actions button:nth-child(1) {
+  background: #3498db;
+  color: #fff;
+}
+
+.notification-actions button:nth-child(2) {
+  background: #e67e22;
+  color: #fff;
+}
+
+.notification-actions button:nth-child(3) {
+  background: #2ecc71;
+  color: #fff;
+}
+.nav-buttons {
+  margin: 20px;
+  text-align: left;
+}
+
+.nav-buttons button {
+  background: linear-gradient(135deg, #4cafef, #1976d2);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.nav-buttons button:hover {
+  background: linear-gradient(135deg, #1976d2, #4cafef);
+  transform: scale(1.05);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.25);
+}
+
+.nav-buttons button:active {
+  transform: scale(0.95);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,109 @@
+/* Background */
+.create-account-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: url("https://images.unsplash.com/photo-1505691938895-1758d7feb511")
+    no-repeat center center/cover;
+}
+
+/* Card */
+.create-account-card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  width: 350px;
+  text-align: center;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Icon */
+.create-account-card .icon {
+  font-size: 2.5rem;
+  color: #6a1b9a;
+  margin-bottom: 1rem;
+}
+
+/* Heading */
+.create-account-card h2 {
+  margin-bottom: 1rem;
+  color: #333;
+  font-weight: bold;
+}
+
+/* Inputs */
+.create-account-card input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+.create-account-card input:focus {
+  border-color: #6a1b9a;
+  box-shadow: 0 0 5px rgba(106, 27, 154, 0.5);
+}
+
+/* Button */
+.create-account-card button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.3s ease;
+}
+
+.create-account-card button:hover {
+  background: #2563eb;
+}
+
+/* Link */
+.create-account-card .login-link {
+  margin-top: 1rem;
+  font-size: 14px;
+}
+
+.create-account-card .login-link a {
+  color: #6a1b9a;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.create-account-card .login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.message {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #d32f2f; /* red by default */
+}
+
+.message:contains("✅") {
+  color: #2e7d32; /* green when success */
+}
+.message:contains("❌") {
+  color: #d32f2f; /* red when error */
+}

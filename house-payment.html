@@ -1,0 +1,45 @@
+<div class="payment-page" *ngIf="house">
+  <!-- House Summary -->
+  <div class="house-summary">
+    <h2>Booking Summary</h2>
+    <p><strong>House Name:</strong> {{ house.name }}</p>
+    <p><strong>Location:</strong> {{ house.city }}, {{ house.state }}</p>
+    <p><strong>Capacity:</strong> {{ house.capacity }}</p>
+    <p><strong>Price:</strong> ₹{{ house.price }}</p>
+  </div>
+
+  <!-- Payment Form -->
+  <div class="payment-form">
+    <h2>Payment Details</h2>
+    <form (ngSubmit)="confirmPayment()">
+      <div class="form-group">
+        <label for="card">Card Number</label>
+        <input id="card" type="text" [(ngModel)]="paymentData.card_number" name="card_number" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="expiry">Expiry Date</label>
+          <input id="expiry" type="text" placeholder="MM/YY" [(ngModel)]="paymentData.expiry_date" name="expiry_date" required />
+        </div>
+
+        <div class="form-group">
+          <label for="cvv">CVV</label>
+          <input id="cvv" type="password" maxlength="3" [(ngModel)]="paymentData.cvv" name="cvv" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="method">Payment Method</label>
+        <select id="method" [(ngModel)]="paymentData.payment_method" name="payment_method" required>
+          <option value="Credit Card">Credit Card</option>
+          <option value="Debit Card">Debit Card</option>
+          <option value="UPI">UPI</option>
+          <option value="Net Banking">Net Banking</option>
+        </select>
+      </div>
+
+      <button type="submit" class="pay-btn">Pay ₹{{ house.price }}</button>
+    </form>
+  </div>
+</div>

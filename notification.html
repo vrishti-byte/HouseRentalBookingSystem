@@ -1,0 +1,33 @@
+
+<div class="notifications-container">
+  <h2>Notifications & Alerts</h2>
+
+  <div *ngIf="notifications.length > 0; else noNotifications">
+    <div *ngFor="let note of notifications" class="notification" [ngClass]="note.type">
+      <div class="icon">
+        <span *ngIf="note.type === 'success'">✅</span>
+        <span *ngIf="note.type === 'warning'">⚠️</span>
+        <span *ngIf="note.type === 'error'">❌</span>
+        <span *ngIf="note.type === 'info'">ℹ️</span>
+      </div>
+      <div class="message">
+        <p>{{ note.message }}</p>
+        <small>{{ note.date | date:'short' }}</small>
+      </div>
+    </div>
+
+    <button class="clear-btn" (click)="clearAll()">Clear All</button>
+  </div>
+<!-- Simulate adding new notifications -->
+  <div class="notification-actions">
+    <button (click)="addNotification('info', 'New tenant registered')">New Tenant</button>
+    <button (click)="addNotification('warning', 'Budget exceeded')">Budget Alert</button>
+    <button (click)="addNotification('success', 'Payment completed successfully')">Payment Completed</button>
+  </div>
+  <ng-template #noNotifications>
+    <p class="empty">No new notifications 🎉</p>
+  </ng-template>
+  <div class="nav-buttons">
+    <button (click)="goToHome()">⬅ Back to Home</button>
+  </div>
+</div>

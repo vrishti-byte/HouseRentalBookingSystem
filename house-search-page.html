@@ -1,0 +1,68 @@
+<section class="house-search-page">
+  <h1>Available Houses</h1>
+
+  <div class="filters">
+  <!-- Rental Facilities -->
+  <label>Rental Facilities</label>
+  <select  [(ngModel)]="selectedFacilities">
+    <option value="1 Month rent ">Furnished</option>
+    <option value="6 Months Rent">Parking</option>
+    <option value="Yearly Rent">Internet</option>
+  </select>
+
+  <!-- Amenities -->
+  <label>Amenities</label>
+  <select  [(ngModel)]="selectedAmenities">
+    <option value="Wi-Fi">Wi-Fi</option>
+    <option value="Parking">Parking</option>
+    <option value="Power Backup">Power Backup</option>
+    <option value="Lift/Elevator">Lift/Elevator</option>
+    <option value="Swimming Pool">Swimming Pool</option>
+  </select>
+
+  <!-- Lifestyle -->
+  <label>Lifestyle</label>
+  <select  [(ngModel)]="selectedLifestyle">
+    <option value="Pet-Friendly">Pet-Friendly</option>
+    <option value="Family Allowed">Family Allowed</option>
+    <option value="Bachelors Allowed">Bachelors Allowed</option>
+    <option value="Students Only">Students Only</option>
+    <option value="Non-Smoking">Non-Smoking</option>
+  </select>
+
+  <!-- Capacity -->
+  <label>Capacity</label>
+  <select [(ngModel)]="selectedCapacity">
+    <option value="">Any Capacity</option>
+    <option value="1BHK">1 BHK</option>
+    <option value="2BHK">2 BHK</option>
+    <option value="3BHK">3 BHK</option>
+    <option value="4BHK">4 BHK</option>
+  </select>
+</div>
+
+  <div class="houses-container">
+  <div class="house-card" *ngFor="let house of houses" [routerLink]="['/house-details', house.house_id]">
+    <img [src]="house.image" alt="House image">
+    <div class="details">
+      <h3>{{house.name}}</h3>
+      <p><b>State:</b> {{house.state}}</p>
+      <p><b>City:</b> {{house.city}}</p>
+      <p><b>Area:</b> {{house.area}}</p>
+      <p class="price">₹{{house.price}}</p>
+      <div class="tags">
+        <span class="tag" *ngFor="let tag of house.tags">{{tag}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- Navigation Buttons -->
+<div class="nav-buttons">
+  <button class="back-btn" (click)="goBack()">⬅ Back</button>
+  
+</div>
+
+</section>

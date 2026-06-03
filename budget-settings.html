@@ -1,0 +1,36 @@
+<div class="settings-container">
+  <h1>⚙ Budget & Category Settings</h1>
+
+  <!-- Budget Section -->
+  <div class="settings-card">
+    <h2>💰 Set Monthly Budget</h2>
+    <form (ngSubmit)="saveBudget()">
+      <input type="number" [(ngModel)]="budgetAmount" name="budgetAmount" placeholder="Enter budget amount" required />
+      <button type="submit">Save Budget</button>
+    </form>
+    <p *ngIf="savedBudget">✅ Current Budget: ₹ {{ savedBudget }}</p>
+  </div>
+
+  <!-- Category Section -->
+  <div class="settings-card">
+    <h2>📂 Manage Categories</h2>
+    <form (ngSubmit)="addCategory()">
+      <input type="text" [(ngModel)]="newCategory" name="newCategory" placeholder="New Category" required />
+      <button type="submit">Add Category</button>
+    </form>
+
+    <ul class="category-list">
+      <li *ngFor="let category of categories; let i = index">
+        {{ category }}
+        <button class="delete-btn" (click)="deleteCategory(i)">❌</button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-buttons">
+    <button (click)="goToReports()">⬅ Back to Reports</button>
+    <button (click)="goToCharts()">➡ Go to Charts</button>
+  </div>
+</div>
+

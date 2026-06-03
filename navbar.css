@@ -1,0 +1,45 @@
+/* Navbar */
+.top-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 10px 50px;
+  border-bottom: 1px solid #ddd;
+}
+
+.top-navbar .logo {
+  font-size: 22px;
+  font-weight: bold;
+  color:#007bff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #007bff;
+}
+
+.nav-right input {
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+.btn-login {
+  margin-left: 10px;
+  padding: 6px 14px;
+  background:#007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}

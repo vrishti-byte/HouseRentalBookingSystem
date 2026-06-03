@@ -1,0 +1,86 @@
+/* Full screen center */
+.landing-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  color: #222;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+/* Stylish glowing circle background */
+.landing-container::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #4dabf7 0%, transparent 70%);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+  opacity: 0.3;
+}
+
+.landing-container::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #1a73e8 0%, transparent 70%);
+  border-radius: 50%;
+  bottom: -80px;
+  left: -80px;
+  opacity: 0.25;
+}
+
+/* Logo */
+.logo {
+  width: 220px;
+  height: auto;
+  margin-bottom: 8px;
+  animation: float 3s ease-in-out infinite;
+  z-index: 2;
+}
+
+/* App title */
+.app-title {
+  font-size: 64px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #1a1a1a;
+    font-family: 'Montserrat', 'Poppins', Arial, sans-serif; /* Modern font stack */
+  animation: scaleUp 1s ease;
+  z-index: 2;
+}
+
+/* Tagline */
+.tagline {
+  font-size: 20px;
+  font-weight: 400;
+  color: #555;
+  opacity: 0.9;
+  animation: fadeIn 2s ease;
+  z-index: 2;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

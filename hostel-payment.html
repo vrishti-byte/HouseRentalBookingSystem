@@ -1,0 +1,103 @@
+<div class="payment-page" *ngIf="hostel">
+  <!-- Hostel Summary -->
+  <div class="hostel-summary">
+    <h2>Booking Summary</h2>
+    <p><strong>Hostel Name:</strong> {{ hostel.name }}</p>
+    <p><strong>Location:</strong> {{ hostel.city }}, {{ hostel.state }}</p>
+    <p><strong>Capacity:</strong> {{ hostel.capacity }}</p>
+    <p><strong>Price:</strong> ₹{{ hostel.price }}</p>
+  </div>
+
+  <!-- Payment Form -->
+  <div class="payment-form">
+    <h2>Payment Details</h2>
+    <form (ngSubmit)="confirmPayment()">
+      <div class="form-group">
+        <label for="card_number">Card Number</label>
+        <input
+          id="card_number"
+          type="text"
+          maxlength="16"
+          [(ngModel)]="paymentData.card_number"
+          name="card_number"
+          required
+        />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="expiry_date">Expiry Date</label>
+          <input
+            id="expiry_date"
+            type="text"
+            placeholder="MM/YY"
+            maxlength="5"
+            [(ngModel)]="paymentData.expiry_date"
+            name="expiry_date"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="cvv">CVV</label>
+          <input
+            id="cvv"
+            type="password"
+            maxlength="3"
+            [(ngModel)]="paymentData.cvv"
+            name="cvv"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="payment_method">Payment Method</label>
+        <select
+          id="payment_method"
+          [(ngModel)]="paymentData.payment_method"
+          name="payment_method"
+          required
+        >
+          <option value="Credit Card">Credit Card</option>
+          <option value="Debit Card">Debit Card</option>
+          <option value="UPI">UPI</option>
+          <option value="Net Banking">Net Banking</option>
+        </select>
+      </div>
+
+      <button type="submit" class="pay-btn">Pay ₹{{ paymentData.amount }}</button>
+    </form>
+  </div>
+
+  <!-- All Hostel Payments Table -->
+  <div class="payments-list" *ngIf="allPayments.length > 0">
+    <h2>All Hostel Payments</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User ID</th>
+          <th>Card Number</th>
+          <th>Expiry</th>
+          <th>CVV</th>
+          <th>Method</th>
+          <th>Amount</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of allPayments">
+          <td>{{ p.hostel_payment_id }}</td>
+          <td>{{ p.user_id }}</td>
+          <td>{{ p.card_number }}</td>
+          <td>{{ p.expiry_date }}</td>
+          <td>{{ p.cvv }}</td>
+          <td>{{ p.payment_method }}</td>
+          <td>₹{{ p.amount }}</td>
+          <td>{{ p.payment_date | date:'short' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

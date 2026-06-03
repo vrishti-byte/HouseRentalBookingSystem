@@ -1,0 +1,81 @@
+<div class="page-container">
+  <h1>Income & Expenses</h1>
+
+  <!-- Income Section -->
+  <div class="section">
+    <h2>Income</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Source</th>
+          <th>Owner Name</th>
+          <th>Amount</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let income of incomes">
+          <td>{{ income.date }}</td>
+          <td>{{ income.source }}</td>
+          <td>{{ income.owner_name }}</td>
+          <td>₹ {{ income.amount }}</td>
+          <td>
+            <button (click)="editIncome(income)">Edit</button>
+            <button (click)="deleteIncome(income)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <form (submit)="addIncome()">
+      <input type="date" [(ngModel)]="newIncome.date" name="incomeDate" required />
+      <input type="text" [(ngModel)]="newIncome.source" name="incomeSource" placeholder="Source" required />
+      <input type="text" [(ngModel)]="newIncome.owner_name" name="incomeOwner" placeholder="Owner Name" required />
+      <input type="number" [(ngModel)]="newIncome.amount" name="incomeAmount" placeholder="Amount" required />
+      <button type="submit">Add Income</button>
+    </form>
+  </div>
+
+  <!-- Expense Section -->
+  <div class="section">
+    <h2>Expenses</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let expense of expenses">
+          <td>{{ expense.date }}</td>
+          <td>{{ expense.category }}</td>
+          <td>{{ expense.description }}</td>
+          <td>₹ {{ expense.amount }}</td>
+          <td>
+            <button (click)="editExpense(expense)">Edit</button>
+            <button (click)="deleteExpense(expense)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <form (submit)="addExpense()">
+      <input type="date" [(ngModel)]="newExpense.date" name="expenseDate" required />
+      <input type="text" [(ngModel)]="newExpense.category" name="expenseCategory" placeholder="Category" required />
+      <input type="text" [(ngModel)]="newExpense.description" name="expenseDescription" placeholder="Description" />
+      <input type="number" [(ngModel)]="newExpense.amount" name="expenseAmount" placeholder="Amount" required />
+      <button type="submit">Add Expense</button>
+    </form>
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="nav-buttons">
+    <button (click)="goToDashboard()">⬅ Back to Dashboard</button>
+    <button (click)="goToReports()">➡ Go to Reports</button>
+  </div>
+</div>

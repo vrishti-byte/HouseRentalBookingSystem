@@ -1,0 +1,15 @@
+<!-- Top Navbar -->
+<header class="top-navbar">
+  <div class="logo">TrackMyStay</div>
+  <nav class="nav-links">
+   <a (click)="goToHouses()">Houses</a>
+  <a (click)="goToHostels()">Hostels</a>
+ <a (click)="goToExpense()">Expenses</a>
+  <a routerLink="/reports">Reports</a>
+  </nav>
+  <div class="nav-right">
+    <input type="text" placeholder="Search..." />
+    <button (click)="goToLogin()" class="btn-login">Sign Up / Login</button>
+
+  </div>
+</header>

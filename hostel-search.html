@@ -1,0 +1,39 @@
+<section class="location-page">
+  <h1>Select Your Hostel Location</h1>
+  <p>Choose your preferred state, city, and area to find the perfect hostel.</p>
+
+  <!-- Dropdown Filters -->
+  <div class="location-filters">
+    <select class="filter" [(ngModel)]="selectedState" (change)="onStateChange($event)">
+      <option selected disabled>Select State</option>
+      <option>Maharashtra</option>
+      <option>Delhi</option>
+      <option>Karnataka</option>
+      <option>Rajasthan</option>
+      <option>WestBengal</option>
+      <option>TamilNadu</option>
+    </select>
+
+    <select class="filter" [(ngModel)]="selectedCity" (change)="onCityChange($event)">
+      <option value="" disabled selected>Select City</option>
+      <option *ngFor="let city of availableCities">{{ city }}</option>
+    </select>
+
+    <select  class="filter"[(ngModel)]="selectedArea" (change)="onAreaChange($event)" [disabled]="!availableAreas.length">
+      <option value="" disabled selected>Select Area</option>
+      <option *ngFor="let area of availableAreas" [value]="area">{{ area }}</option>
+    </select>
+  </div>
+<!-- Search Bar -->
+ <div class="card search-bar">
+  <input type="text" placeholder="Search by landmark or area..." [(ngModel)]="searchQuery"/>
+  <button class="btn-primary" (click)="goToHostelOptions()">Search</button>
+</div>
+
+
+  <!-- Map Section -->
+  <h2>Explore on Map</h2>
+  
+  <app-maps [location]="selectedCity || selectedArea || searchQuery"></app-maps>
+</section>
+

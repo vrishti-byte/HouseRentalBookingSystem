@@ -1,0 +1,116 @@
+/* Main Payment Page */
+.payment-page {
+  max-width: 650px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  font-family: "Poppins", sans-serif;
+}
+
+/* Section Titles */
+.payment-page h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Booking Summary */
+.hostel-summary {
+  background: #f4f9f9;
+  padding: 18px 20px;
+  border-left: 6px solid #009688; /* teal accent */
+  border-radius: 10px;
+  margin-bottom: 28px;
+}
+
+.hostel-summary h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #34495e;
+}
+
+.hostel-summary p {
+  margin: 6px 0;
+  font-size: 15px;
+  color: #555;
+}
+
+.hostel-summary strong {
+  font-weight: 600;
+  color: #000;
+}
+
+/* Payment Form */
+.payment-form {
+  margin-top: 15px;
+}
+
+.payment-form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #34495e;
+  margin-bottom: 6px;
+}
+
+.payment-form input,
+.payment-form select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border: 1px solid #dcdfe6;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: #fafafa;
+}
+
+.payment-form input:focus,
+.payment-form select:focus {
+  border-color: #3f51b5; /* indigo */
+  box-shadow: 0 0 6px rgba(63, 81, 181, 0.3);
+  outline: none;
+}
+
+/* Expiry & CVV side by side */
+.form-row {
+  display: flex;
+  gap: 14px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+/* Pay Button */
+.pay-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #009688, #3f51b5);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pay-btn:hover {
+  background: linear-gradient(135deg, #00796b, #303f9f);
+  transform: translateY(-2px);
+}
+
+/* Subtle animations */
+.payment-page {
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

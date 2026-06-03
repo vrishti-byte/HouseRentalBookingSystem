@@ -1,0 +1,66 @@
+<div class="house-details" *ngIf="house">
+  <!-- House Title -->
+  <h1>{{ house.name }}</h1>
+
+  <!-- Grid Info Section -->
+  <div class="house-info">
+    <div>
+      <p><strong>State:</strong> {{ house.state }}</p>
+    </div>
+    <div>
+      <p><strong>City:</strong> {{ house.city }}</p>
+    </div>
+    <div>
+      <p><strong>Area:</strong> {{ house.area }}</p>
+    </div>
+    <div class="price">
+      <p><strong>Price:</strong> ₹{{ house.price }}</p>
+    </div>
+  </div>
+
+  <!-- Amenities -->
+  <div class="amenities" *ngIf="house.amenities?.length">
+    <h2>Amenities</h2>
+    <ul>
+      <li *ngFor="let amenity of house.amenities">{{ amenity }}</li>
+    </ul>
+  </div>
+  <!-- Rental Facilities -->
+<div class="rental-facilities" *ngIf="house.rentalFacilities?.length">
+  <h2>Rental Facilities</h2>
+  <ul>
+    <li *ngFor="let facility of house.rentalFacilities">{{ facility }}</li>
+  </ul>
+</div>
+
+<!-- Lifestyle -->
+<div class="lifestyle" *ngIf="house.lifestyle?.length">
+  <h2>Lifestyle</h2>
+  <ul>
+    <li *ngFor="let item of house.lifestyle">{{ item }}</li>
+  </ul>
+</div>
+
+<!-- Capacity -->
+<div class="capacity" *ngIf="house.capacity">
+  <h2>Capacity</h2>
+  <p>{{ house.capacity }}</p>
+</div>
+
+
+  <!-- Image Carousel -->
+  <div class="image-carousel" *ngIf="house.images?.length">
+    <img
+      [src]="house.images[currentImageIndex]"
+      alt="House Image"
+    />
+    <div class="arrow-controls">
+      <button class="arrow-btn" (click)="prevImage()">&#10094; Prev</button>
+      <button class="arrow-btn" (click)="nextImage()">Next &#10095;</button>
+    </div>
+  </div>
+</div>
+<!-- Booking Button -->
+<div class="booking-btn">
+  <button (click)="bookHouse(house)">Book Now</button>
+</div>

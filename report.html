@@ -1,0 +1,40 @@
+<div class="reports-container">
+  <h1>Reports</h1>
+
+  <!-- Filter Options -->
+  <div class="filters">
+    <label for="reportType">Report Type:</label>
+    <select id="reportType" [(ngModel)]="selectedReport" (change)="generateReport()">
+      <option value="monthly">Monthly</option>
+      <option value="yearly">Yearly</option>
+      <option value="category">By Category</option>
+    </select>
+  </div>
+
+  <!-- Report Table -->
+  <div class="report-table" *ngIf="reportData.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th *ngFor="let col of tableHeaders">{{ col }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of reportData">
+          <td *ngFor="let col of tableHeaders">{{ row[col] }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="reportData.length === 0" class="no-data">
+    <p>No data available. Please select a report type.</p>
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="nav-buttons">
+    <button (click)="goToIncomeExpense()">⬅ Back to Income & Expense Table</button>
+    <button (click)="goToBudgetSettings()">➡ Go to Budget & Category Settings</button>
+  </div>
+</div>
+
